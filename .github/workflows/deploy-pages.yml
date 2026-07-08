@@ -1,0 +1,60 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deployment at a time; never cancel one mid-flight.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare site
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          rsync -a --exclude='.git' --exclude='.github' --exclude='_site' ./ _site/
+
+          # GitHub Pages requires an index.html at the root. This repo's page
+          # is currently named "0day - Ilha do Guajiru.html" (or similar) —
+          # auto-detect it instead of hardcoding a filename that will break
+          # the moment the file gets renamed.
+          if [ ! -f "_site/index.html" ]; then
+            first_html=$(find _site -maxdepth 1 -iname '*.html' | sort | head -n 1)
+            if [ -n "$first_html" ]; then
+              cp "$first_html" "_site/index.html"
+              echo "No index.html found — using '$first_html' as the site root."
+            else
+              echo "::error::No .html file found at the repo root to publish. Add an index.html (or any .html file) and re-run."
+              exit 1
+            fi
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
