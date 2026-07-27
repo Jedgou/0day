@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ØDAY — Session N°01</title>
+<meta name="description" content="Ten days. Twelve builders. One island off the coast of Brazil. Kite from zero every morning, build every afternoon. Session N°01, 09.2026.">
+<meta property="og:title" content="ØDAY — Session N°01">
+<meta property="og:description" content="Your copilot has never told you no. Twelve builders. One island. Ten days of people who will.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EFEBE1;
+  --ink:#14150F;
+  --olive:#4A5233;
+  --rule:rgba(20,21,15,.16);
+  --measure:600px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding:0 28px;
+}
+.wrap{max-width:var(--measure);margin:0 auto;padding:64px 0 80px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+
+.label{
+  font-family:'Inter',sans-serif;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--olive);
+}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.02em}
+
+.mark{
+  font-family:'Instrument Serif',serif;
+  font-size:36px;
+  line-height:1;
+}
+.presents{margin-top:12px}
+
+h1{
+  font-family:'Instrument Serif',serif;
+  font-weight:400;
+  font-size:clamp(34px,6.4vw,52px);
+  line-height:1.08;
+  letter-spacing:-.015em;
+  margin:36px 0 0;
+}
+
+.desc{margin-top:26px}
+.desc p{margin-top:14px}
+.desc p:first-child{margin-top:0}
+em{font-style:italic;color:var(--olive)}
+
+.gate{
+  font-family:'Instrument Serif',serif;
+  font-style:italic;
+  font-size:clamp(20px,3.4vw,24px);
+  color:var(--olive);
+  margin:32px 0 0;
+  padding-left:20px;
+  border-left:1px solid var(--olive);
+}
+
+form{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+input[type=url],input[type=email]{
+  flex:1 1 220px;background:transparent;border:1px solid var(--ink);
+  padding:14px 16px;font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--ink);
+}
+input::placeholder{color:rgba(20,21,15,.4)}
+input:focus{outline:none;border-color:var(--olive)}
+button{
+  background:var(--ink);color:var(--paper);border:1px solid var(--ink);
+  padding:14px 28px;font-size:11px;font-weight:500;letter-spacing:.22em;
+  text-transform:uppercase;cursor:pointer;transition:background .18s,color .18s;
+}
+button:hover{background:transparent;color:var(--ink)}
+
+.facts{margin-top:34px;border-top:1px solid var(--rule)}
+.facts div{
+  display:flex;justify-content:space-between;gap:20px;
+  padding:11px 0;border-bottom:1px solid var(--rule);
+}
+.facts dt{font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--olive)}
+.facts dd{font-family:'IBM Plex Mono',monospace;font-size:13px;text-align:right}
+
+.more{margin-top:30px}
+.more a{color:var(--olive);text-decoration:none;border-bottom:1px solid var(--rule);font-size:14px}
+.more a:hover{border-bottom-color:var(--olive)}
+
+footer{margin-top:56px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+a{color:inherit}
+.sig{font-family:'Instrument Serif',serif;font-style:italic;font-size:19px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="mark">Ø</div>
+  <div class="label presents">le gamin gentleman presents</div>
+
+  <h1>Your copilot has never told you no.</h1>
+
+  <div class="desc">
+    <p>0day is a 10-day hacker house. Twelve builders, one island off the coast of Brazil. Every morning we learn to kite from zero — nobody can fake that. Every afternoon we build, next to people who watched you fail before lunch and will therefore tell you the truth about your product.</p>
+    <p>Day ten, you demo. <em>Applying is free.</em></p>
+  </div>
+
+  <p class="gate">Your best proof is a link, not a title.</p>
+
+  <form onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;font-family:&#39;Instrument Serif&#39;,serif;font-size:20px&quot;>Received. We open every link.</p>';">
+    <input type="url" name="proof" placeholder="https://" required>
+    <input type="email" name="email" placeholder="email" required>
+    <button type="submit">Apply</button>
+  </form>
+
+  <dl class="facts">
+    <div><dt>Location</dt><dd>Ilha do Farol, Ceará, BR</dd></div>
+    <div><dt>Dates</dt><dd>05.09.2026 — 10 days</dd></div>
+    <div><dt>Seats</dt><dd>12</dd></div>
+    <div><dt>Closes</dt><dd>16.08.2026</dd></div>
+  </dl>
+
+  <p class="more"><a href="/manifesto">Read the full thing →</a></p>
+
+  <footer>
+    <p class="sig">— Jérôme</p>
+    <div class="mono">
+      <a href="https://instagram.com/0day.experience">@0day.experience</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
